@@ -6,20 +6,19 @@ author: "Xiaolong Zhu"
 show_url: true
 tags: ["blog"]
 lang: "zh-CN"
-summary: "一副普通扑克，两个人：短局里的攻防取舍，整场从 2 到 A 的目标，还有开放的新对手。"
+summary: "对手打出同花，手里的红桃 2 该现在用，还是留给反攻？从一手牌说起，聊聊这款双人游戏、牌面上的 52 处深圳风景和 AI 竞技场。"
 permalink: "/zh/updates/2026/10/3card-royale/"
 alternate_url: "/updates/2026/10/3card-royale/"
 article_url: "https://lucienzhu.github.io/zh/updates/2026/10/3card-royale/"
-article_image: "/img/blog/3card-royale/cover.png"
-extra_css: ["/css/royale-article.css", "/css/royale-experiments.css", "/css/royale-native.css"]
+article_image: "/img/blog/3card-royale/v3-cover-zh.png"
+extra_css: ["/css/royale-article.css", "/css/royale-experiments.css", "/css/royale-native.css", "/css/royale-cards.css"]
 extra_js_bottom: ["/js/royale-article/actions.js", "/js/royale-article/experiments.js", "/js/royale-article/native.js"]
 update_id: "3card-royale"
-release_tag: "v1.2.0"
-last_modified_at: "2026-11-08 00:00:00 +0800"
+last_modified_at: "2026-12-19 00:00:00 +0800"
 original_url: "/updates/2026/10/3card-royale/"
 ---
 
-{% include royale-native.html kind="cover" src="/img/blog/3card-royale/cover.svg" caption="一副牌，两个人，三张牌，打出花。" %}
+{% include royale-native.html kind="cover" src="/img/blog/3card-royale/cover.svg" caption="点开封面，试着翻一下金色的红桃 2。" %}
 
 我想做一个闲下来就能和伙伴开玩的双人游戏：一副普通扑克牌，容易上手，打过几局之后，仍然有值得琢磨的选择。
 
@@ -30,9 +29,13 @@ original_url: "/updates/2026/10/3card-royale/"
 
 扑克牌已经提供了一套熟悉的语言：对子、顺子、同花。我想把有趣的选择放在**什么时候用掉这些牌**上。
 
-比如，我有一手同花。现在打出去，可能让对手受伤；但轮到防守时，这几张牌就不在了。对手看过我的进攻，可以选择压过它，也可以受一点伤，留下更好的组合准备反攻。双方各进攻一次后才补手牌，因此眼前的选择会影响下一次应对。
+对手打出红桃 4、5、Q，同花，3 分。你有两张 8、两张 A，还有一张能变成任意牌的红桃 2。这一手，你会用掉花牌吗？
 
-{% include royale-figure.html src="/img/blog/3card-royale/table-light.jpg" width="1000" height="900" alt="浅色牌桌：对手在上、玩家在下，中间展示当前攻防。" caption="图 1 · 对手已经打出同花。用强牌防住它，还是留牌准备反攻？" %}
+{% include royale-figure.html id="table-light" src="/img/blog/3card-royale/v3-table-light-zh.png" width="880" height="1402" alt="对手打出红桃 4、5、Q。你选中红桃 2 和两张 8，桌上金色的花牌变成黑桃 8。" caption="图 1 · 手牌里是红桃 2，桌上是黑桃 8。金色牌底让你认得出是哪张牌变了。" %}
+
+用红桃 2 补成三张 8，防守得 5 分，比对手多 2 分，能换两次牌。轮到你反攻，手里还有方块 A、J、10 可以打同花。
+
+如果把红桃 2 换成红桃 7 来防守，你只有一对 8，要受 2 伤。可下一手，花牌和两张 A 就能打出三炸。**双方各进攻一次才补手牌**，所以出第一手时，已经得想好第二手。
 
 <details class="royale-depth" markdown="1">
 <summary>牌桌上的几个区域</summary>
@@ -45,35 +48,33 @@ original_url: "/updates/2026/10/3card-royale/"
 
 玩法受到[花札](https://zh.wikipedia.org/wiki/%E8%8A%B1%E6%9C%AD)、[炸金花](https://baike.sogou.com/m/v7421269.htm "搜狗百科")、[掼蛋](https://zh.wikipedia.org/wiki/%E6%8E%BC%E8%9B%8B)和 [Balatro](https://zh.wikipedia.org/wiki/%E5%B0%8F%E4%B8%91%E7%89%8C_%28%E7%94%B5%E5%AD%90%E6%B8%B8%E6%88%8F%29) 的启发：花与牌的联系、三张牌的直接较量、等级和百搭牌带来的变化，以及重新组合熟悉牌型的乐趣。这些想法最终落在两个人之间的攻防取舍上。
 
-[先打几局 →](https://lucienzhu.github.io/3card-royale/?lang=zh-CN)
+[试试这一手 →](https://lucienzhu.github.io/3card-royale/play.html?seed=17&first=1&lang=zh-CN)
 
 ## 2. 一朵来自深圳的花
 {: #design}
 
 三角梅开遍深圳，也是[深圳的市花](https://www.sz.gov.cn/ztfw/gysy/wyw_183970/ywzsk_184570/content/post_12660964.html)。三片彩色苞片围成一朵花，自然呼应了三张牌的玩法。
 
-花的下面，是**电路板绿**。深圳有硬件、有快速迭代，也应该有和伙伴慢下来打一局的闲暇。我希望这副牌带着这座城市的性格。
+我把三片苞片画在牌背上，花心留给一颗金色的红桃。翻过来，牌面下方还有一幅小画。把黑桃 A 和梅花 A 放在一起，一座塔顶折出尖角，一座收成圆弧。熟悉深圳的人大概已经认出了平安金融中心和「春笋」。
 
-{% include royale-native.html kind="identity" src="/img/blog/3card-royale/identity.svg" caption="图 3 · 三角梅、金牌与电路板绿。" %}
+{% include royale-native.html kind="identity" src="/img/blog/3card-royale/identity.svg" caption="图 3 · 四张 A。点开其中一张，就能在图鉴里看到这处风景。" %}
 
-金色牌底、红花、金花心组成标志。到了牌桌上，红花代表你，金花代表对手；日间和夜间都沿用这套识别方式。
+[整副牌](https://lucienzhu.github.io/3card-royale/deck.html?view=all&lang=zh-CN)画了深圳的 52 个地方。我把风景压在牌面下半部，颜色也放得很淡。手牌叠在一起时，先读到左上角的点数和花色。选中一张牌，它会轻轻抬起。
 
-{% include royale-native.html kind="design-system" src="/img/blog/3card-royale/design-system.svg" caption="图 4 · 日间与夜间：你是红花，对手是金花。" %}
+{% include royale-native.html kind="design-system" src="/img/blog/3card-royale/design-system.svg" caption="图 4 · 切换日间和夜间牌桌，试试用红桃 2 补成三张 A。" %}
 
 <details class="royale-depth" markdown="1">
 <summary>把牌桌变成电路板</summary>
 
-设置里的「电路板」模式，为牌区添上芯片引脚，用动态走线连接各个区域。
+深圳的另一面藏在设置里。打开「电路板」，就能看到牌区之间的走线。
 
-{% include royale-figure.html src="/img/blog/3card-royale/table-pcb.jpg" width="1000" height="900" alt="同一局牌在电路板模式下，牌区周围出现芯片引脚和连通的走线。" caption="图 5 · 同一个牌桌的电路板模式。" %}
+{% include royale-figure.html id="table-pcb" src="/img/blog/3card-royale/v3-table-pcb-zh.png" width="880" height="1402" alt="电路板模式下，走线连接手牌、伤牌和出牌区。" caption="图 5 · 同一手牌，换上电路板背景。" %}
 
 </details>
 
-城市也出现在整场的终点。赢下冲 A 局的牌翻过来，聚成花、绽放，再散落到天际线的角落。上方浮现一句**「你，开花了。」**胜利画面从刚刚打出的那一手开始。
+深圳湾会在整场的终点再出现一次。赢下自己的冲 A 局，三片苞片展开，三朵白花合成一颗金色的心。等花落定，牌桌送你一句**「你，开花了。」**
 
-{% include royale-native.html kind="finale" src="/img/blog/3card-royale/finale.svg" caption="图 6 · 整场的终点，是绽放。实录结果：11 局，7 : 4，58 轮。" %}
-
-单局胜利的结算更轻。完整的绽放，留给从 2 走到 A 的这一程。
+{% include royale-native.html kind="finale" src="/img/blog/3card-royale/finale.svg" caption="图 6 · 从图 1 的开局打到第一次冲 A 成功。双方由内置策略出牌，共 11 局、45 轮，局分 7 比 4。" %}
 
 ## 3. 进攻打伤害，防守换牌
 {: #rules}
@@ -114,7 +115,7 @@ original_url: "/updates/2026/10/3card-royale/"
 
 花牌也跟着升级变化。第一局是 `♥2`，之后是上一局胜者新等级对应的红桃。如果胜者升到 7，下一局双方共用的花牌就是 `♥7`，整局不变。
 
-[完整规则](https://lucienzhu.github.io/3card-royale/rules.html?lang=zh-CN) · [A4 规则卡](https://lucienzhu.github.io/3card-royale/docs/shenzhen-flower-rules-a4.zh-CN.pdf)
+[完整规则](https://lucienzhu.github.io/3card-royale/rules.html?lang=zh-CN) · [A4 规则卡](https://lucienzhu.github.io/3card-royale/v3/rules-print.zh-CN.pdf)
 
 ## 4. 策略实验：什么样的决策更容易赢
 {: #rl}
@@ -157,7 +158,7 @@ GameCore 负责规则，策略负责选动作。普通策略只能看到自己�
 
 浏览器和自对弈采集使用 JavaScript 核心，Gymnasium 使用原生 Python 核心。JavaScript、Python、Rust、C++ 实现通过共享回放序列校验。
 
-[动作协议与 Gym 用法](https://github.com/lucienzhu/3card-royale/blob/unify-action-space/docs/ACTIONS.md)
+[动作协议与 Gym 用法](https://github.com/lucienzhu/3card-royale/blob/main/docs/ACTIONS.md)
 
 </details>
 
@@ -176,7 +177,7 @@ GameCore 负责规则，策略负责选动作。普通策略只能看到自己�
 
 仓库提供确定性数据生成配方、哈希、checkpoint、训练曲线和运行时版本。新训练的权重使用独立策略 ID 评测，避免与已有基线混淆。
 
-[整手评分配方](https://github.com/lucienzhu/3card-royale/tree/unify-action-space/training) · [自回归配方](https://github.com/lucienzhu/3card-royale/tree/unify-action-space/training/structured)
+[整手评分配方](https://github.com/lucienzhu/3card-royale/tree/main/training) · [自回归配方](https://github.com/lucienzhu/3card-royale/tree/main/training/structured)
 
 </details>
 
@@ -211,7 +212,7 @@ GameCore 负责规则，策略负责选动作。普通策略只能看到自己�
 
 两个模型直接对战时，自回归对 256 → 128 整手评分的胜率为 **28.8%**。另外的神经策略报告覆盖 Easy、Random 和已登记的 NN512，共 11,000 局；其中 4,000 局与基线报告重叠，两份报告合计 **26,000 个不同对局**。
 
-[基线报告与复现](https://github.com/lucienzhu/3card-royale/tree/unify-action-space/docs/experiments/complete-baseline) · [其他神经策略对战](https://github.com/lucienzhu/3card-royale/tree/unify-action-space/docs/experiments/neural-baselines)
+[基线报告与复现](https://github.com/lucienzhu/3card-royale/tree/main/docs/experiments/complete-baseline) · [其他神经策略对战](https://github.com/lucienzhu/3card-royale/tree/main/docs/experiments/neural-baselines)
 
 </details>
 
@@ -261,16 +262,18 @@ GameCore 负责规则，策略负责选动作。普通策略只能看到自己�
 ## 6. 带一副牌，或者打开网页
 {: #play}
 
-两个人玩，有一副普通扑克和 [A4 规则卡](https://lucienzhu.github.io/3card-royale/docs/shenzhen-flower-rules-a4.zh-CN.pdf) 就够了。一个人想试试，可以打开网页版和 AI 对战，手机、桌面都能玩，无需注册。
+两个人玩，有一副普通扑克和 [A4 规则卡](https://lucienzhu.github.io/3card-royale/v3/rules-print.zh-CN.pdf) 就够了。一个人想试试，可以打开网页版和 AI 对战，手机、桌面都能玩，无需注册。
 
-首次进入会练习一次进攻和一次防守，正式第一局再按场景介绍伤牌和换牌。从简单档开始，之后可以在设置里更换对手；「竞技场 AI」可以选择投稿策略。手机上划过牌面，就能连选一手。
+第一次玩，可以在[首页试牌](https://lucienzhu.github.io/3card-royale/?lang=zh-CN#lesson)，练习进攻、防守和使用伤牌。想和朋友比比不同的出法，也可以各自打开[每日一局](https://lucienzhu.github.io/3card-royale/play.html?daily=1&lang=zh-CN)，从同一副起手牌出发。
 
-打完之后，留下值得记住的片段：本局全部攻防、决胜的最后一手，或者打出最多伤害的高光。三种回顾都可以生成 PNG 分享。
+还记得开头那两张 8 吗？在逐手复盘里，换掉红桃 2，就能看到另一个结果。再看最后一手，凑齐四张 5 的那张方块 5，恰好是一张伤牌。
 
-{% include royale-native.html kind="sharing" src="sharing.svg" caption="图 18–20 · 同一局的三种回顾：全部攻防、最后一手、最大伤害。种子 19，第 1 局。" %}
+点「分享战报」，结算时的那句话也跟着换了个角度。**「我，开花了。」**
+
+{% include royale-native.html kind="sharing" src="sharing.svg" caption="图 18–20 · 试算第一手、回看决胜手，以及游戏生成的分享战报。点图可放大。" %}
 
 找个伙伴打几局。我想听听哪一手让你想再来一次，也想知道哪些选择始终不值得做。它们都会成为下一次迭代的依据。
 
 **一副牌，两个人，三张牌，打出花。**
 
-[开始玩 →](https://lucienzhu.github.io/3card-royale/?lang=zh-CN) · [AI 竞技场](https://lucienzhu.github.io/3card-royale/arena.html?lang=zh-CN) · [源码与规则](https://github.com/lucienzhu/3card-royale)
+[开始玩 →](https://lucienzhu.github.io/3card-royale/?lang=zh-CN) · [AI 竞技场](https://lucienzhu.github.io/3card-royale/arena.html?lang=zh-CN) · [源码与规则](https://github.com/lucienzhu/3card-royale) · [经典版](https://lucienzhu.github.io/3card-royale/classic/?lang=zh-CN)
