@@ -46,6 +46,15 @@
         item.setAttribute('aria-pressed', String(item === button));
       });
     });
+    const convert = figure.querySelector('.rn-convert');
+    if (!convert) return;
+    const initialLabel = convert.textContent;
+    convert.parentElement.hidden = false;
+    convert.addEventListener('click', () => {
+      const active = figure.classList.toggle('is-wild');
+      convert.setAttribute('aria-pressed', String(active));
+      convert.textContent = active ? convert.dataset.revert : initialLabel;
+    });
   });
 
   article.querySelectorAll('[data-native="sharing"]').forEach(figure => {

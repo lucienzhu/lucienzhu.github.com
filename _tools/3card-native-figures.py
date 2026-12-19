@@ -1,17 +1,16 @@
 #!/usr/bin/env python3
 """Build bilingual, semantic article figures from checked-in assets and measurements.
-No screenshot text is reproduced as a bitmap. Run from any working directory.
+Run from any working directory. Product captures come from the match documented
+in js/royale-article/README.md.
 """
 from pathlib import Path
-from html import escape
-from copy import deepcopy
 import json
-import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / '_includes/royale-native'
 OUT.mkdir(exist_ok=True)
-ASSETS = ROOT / 'img/blog/3card-royale'
+GAME = 'https://lucienzhu.github.io/3card-royale/'
+SUIT_KEYS = ('spade','heart','club','diamond')
 FLOWER = '/js/royale-article/flower.svg'
 SUITS = '♠♥♣♦'
 RANKS = list('23456789') + ['10','J','Q','K','A']
@@ -25,7 +24,12 @@ def card(value=None, wild=False):
     if value is None:
         return f'<span class="rn-card rn-back" aria-label="{L("牌背", "Face-down card")}">{flower()}</span>'
     rank, suit = RANKS[value % 13], SUITS[value // 13]
-    return f'<span class="rn-card {"rn-red" if suit in "♥♦" else ""} {"rn-wild" if wild else ""}" aria-label="{rank}{suit}{L(" 花牌", " wild") if wild else ""}"><b>{rank}</b><span>{suit}</span><i aria-hidden="true">{suit}</i>{"<em>★</em>" if wild else ""}</span>'
+    key = SUIT_KEYS[value // 13]
+    plate = f'/3card-royale/v3/landmarks/{key}-{rank}.svg'
+    classes = 'rn-card' + (' rn-red' if suit in '♥♦' else '') + (' rn-wild' if wild else '')
+    name = rank + suit + (L(' 花牌',' wild') if wild else '')
+    return (f'<span class="{classes}" data-suit="{suit}" data-rank="{rank}" '
+            f'style="--plate:url({plate})" aria-label="{name}"><b>{rank}</b><span>{suit}</span></span>')
 
 def cards(values, wild=None):
     return '<div class="rn-cards">' + ''.join(card(i, i == wild if wild is not None else False) for i in values) + '</div>'
@@ -42,75 +46,24 @@ def box(zh,en,body,cls=''):
 def save(name,body):
     (OUT/f'{name}-{LANG}.html').write_text(body+'\n')
 
-# Skyline artwork only: all poster typography is rendered as HTML below.
-ET.register_namespace('', 'http://www.w3.org/2000/svg')
-root = ET.parse(ASSETS/'finale-en.svg').getroot()
-city = deepcopy(next(e for e in root.iter() if e.attrib.get('data-composition') == 'city37'))
-for attr in ['x','y','width','height']:
-    city.attrib.pop(attr, None)
-assert not any(e.tag.endswith('text') for e in city.iter()), 'Skyline must contain no text'
-poster_style = root.find('{http://www.w3.org/2000/svg}style')
-assert poster_style is not None and poster_style.text, 'Preserve skyline line-art styles'
-city.insert(0, deepcopy(poster_style))
-city.set('role','img')
-ET.ElementTree(city).write(ROOT/'js/royale-article/skyline.svg', encoding='unicode')
-
-# Preserve the finale's complete composition, rather than isolating the skyline.
-# Only artwork scales; the heading, statistics and rank labels remain HTML.
-ET.register_namespace('xlink', 'http://www.w3.org/1999/xlink')
-SVG = '{http://www.w3.org/2000/svg}'
-poster = list(root)
-vine_start = next(i for i,e in enumerate(poster) if e.get('d', '').startswith('M162 1194'))
-footer_start = next(i for i,e in enumerate(poster) if e.get('d') == 'M80 1262H1000')
-bloom = ET.Element(SVG+'svg', {'viewBox':'0 340 1080 825', 'width':'1080', 'height':'825'})
-for e in poster[:vine_start]:
-    if e.tag not in (SVG+'text', SVG+'rect'):
-        bloom.append(deepcopy(e))
-assert len(bloom.findall(SVG+'use')) == 41, 'Keep the hero and all 40 canopy flowers'
-# Fit the glow inside the artwork crop so it fades before meeting the HTML header.
-next(e for e in bloom if e.get('fill') == 'url(#szglow)').set('r', '225')
-
-# The exported composition predates the approved enlarged flower centers.
-# Reuse today's mark without altering the recorded positions, sizes or colors.
-approved_flower = ET.parse(ROOT/'js/royale-article/flower.svg').getroot()
-for i,tone in enumerate(('#962C4F','#C5416B','#E38BA6')):
-    symbol = next(e for e in bloom.iter() if e.get('id') == f'szf{i}')
-    for e in list(symbol):
-        symbol.remove(e)
-    centered = ET.SubElement(symbol, SVG+'g', {'transform':'translate(-32 -36)'})
-    for e in approved_flower:
-        part = deepcopy(e)
-        for node in part.iter():
-            if node.get('fill') == '#C5416B':
-                node.set('fill',tone)
-        centered.append(part)
-
-vine = ET.Element(SVG+'svg', {'viewBox':'130 1140 830 108', 'width':'830', 'height':'108'})
-for e in poster[vine_start:footer_start]:
-    if e.tag not in (SVG+'text', SVG+'rect'):
-        vine.append(deepcopy(e))
-for name,art in [('finale-bloom',bloom),('finale-vine',vine)]:
-    assert not any(e.tag == SVG+'text' for e in art.iter()), 'Finale typography must remain native'
-    ET.ElementTree(art).write(ROOT/f'js/royale-article/{name}.svg', encoding='unicode')
-
-(ROOT / 'js/royale-article/flower-gold.svg').write_text((ROOT / 'js/royale-article/flower.svg').read_text().replace('#C5416B', '#D6A41C'))
+def capture(name, width, height, alt):
+    src = f'/img/blog/3card-royale/v3-{name}-{LANG}.png'
+    return (f'<a class="rn-capture" href="{src}" target="_blank" rel="noopener">'
+            f'<img src="{src}" width="{width}" height="{height}" loading="lazy" decoding="async" alt="{alt}"></a>')
 
 for LANG in ('en','zh'):
     def L(zh,en): return zh if LANG == 'zh' else en
-
-    # Decorative SVG has no typography; the heading remains normal selectable text.
-    traces = ''.join(f'<path d="M0 {100+i*22} H120 L200 {180+i*12} H280 M800 {100+i*22} H680 L600 {180+i*12} H520"/>' for i in range(6))
-    save('cover',f'''<div class="rn-cover"><svg class="rn-traces" viewBox="0 0 800 400" aria-hidden="true">{traces}</svg>
-      <span class="rn-label">3CARD ROYALE</span><div class="rn-cover-cards">{card()}{card()}{card()}</div>
-      <p class="rn-tagline">{L('一副牌，两个人。<br>三张牌，打出花。','One deck. Two players.<br>Three cards. Make them bloom.')}</p>
-</div>''')
+    locale = L('zh-CN','en')
+    alt = L('深圳花牌，深圳湾上方的两张 A 和金色红桃 2。进入游戏首页。',
+            '3Card Royale. Two aces and the gold 2 of hearts above Shenzhen Bay. Visit the game.')
+    save('cover', f'<a class="rn-bay-cover" href="{GAME}?lang={locale}">'
+         f'<img src="/img/blog/3card-royale/v3-cover-{LANG}.png" width="1200" height="640" fetchpriority="high" alt="{alt}"></a>')
 
     zone_data = [
       ('rival-hand','对手手牌','Rival hand',cards([None]*5),'暗牌，只有对手知道。','Private: only your rival knows these cards.'),
       ('rival-wounds','对手伤牌','Rival wounds',cards([50,27]),'公开；对手也可以将它们打出。','Public; your rival can play these too.'),
       ('attack','进攻','Attack',cards([0,2,12]),'本次攻防中已经亮出的进攻牌。','Cards revealed by the attacker in this encounter.'),
-      ('deck','牌堆','Draw pile',cards([None]),'摸牌、补牌与换牌的来源。','Supplies draws, refills and deck swaps.'),
-      ('discards','弃牌','Discards', '<span class="rn-empty">—</span>','已经离开手牌与伤牌区的公开牌。','Public cards no longer held in hands or wound areas.'),
+      ('deck','牌堆','Draw pile',cards([None]),'从这里摸牌、补牌或换牌。弃牌移出桌面。','Draw, refill or swap from here. Discards leave the table.'),
       ('defense','防守','Defense',cards([30,4,22]),'防守方看过进攻牌后作出应对。','The defender responds after seeing the attack.'),
       ('your-wounds','你的伤牌','Your wounds',cards([19,37]),'可与手牌一起出；用掉后原位补牌，伤害不减少。','Playable with your hand. Refilled after use; wound count stays the same.'),
       ('your-hand','你的手牌','Your hand',cards([3,7,14,23,32,40,42,47]),'开局 8 张，轮末补至 8 张。','Start with eight; refill to eight at the end of a round.')]
@@ -119,28 +72,33 @@ for LANG in ('en','zh'):
         zones+=f'<div class="rn-zone rn-zone-{key}"><details><summary>{L(zh,en)}</summary><p>{L(desc_zh,desc_en)}</p></details>{art}</div>'
     save('card-zones',f'<div class="rn-zone-map">{label("牌桌示意", "The table")}{title("牌区与信息", "Card zones and visibility")}<div class="rn-zone-grid">{zones}</div></div>')
 
-    save('identity',f'''<div class="rn-three rn-identity">
-      {box('红花','Red flower',flower()+f'<p>{L("三角梅，深圳市花。<br>三片彩色苞片，呼应三张牌。","Bougainvillea, Shenzhen’s city flower.<br>Three coloured bracts, three cards.")}</p>')}
-      {box('金牌','Gold card',card()+f'<p>{L("牌背与花牌的共同标志。","The mark on card backs and wild cards.")}</p>')}
-      {box('电路板绿','Circuit-board green','<div class="rn-pcb" aria-hidden="true"><i></i><i></i><i></i></div>'+f'<p>{L("深圳的硬件底色。<br>承托红花与金牌。","Shenzhen’s hardware character.<br>A foundation for red and gold.")}</p>')}
-    </div>''')
+    landmarks = [
+        (12,'平安金融中心','Ping An Finance Center'),
+        (25,'湾区之光','Bay Glory'),
+        (38,'华润大厦','China Resources Tower'),
+        (51,'深圳湾公园','Shenzhen Bay Park')]
+    gallery = ''
+    for value,zh,en in landmarks:
+        key = SUIT_KEYS[value // 13] + '-A'
+        gallery += (f'<a href="{GAME}deck.html?lang={locale}&amp;card={key}">'
+                    f'{card(value)}<span>{L(zh,en)}</span></a>')
+    save('identity',f'<div class="rn-landmarks">{gallery}</div>')
 
+    palette = [('#C5416B','苞片','Bract'),('#F2CD5D','花心','Heart'),
+               ('#EAF0EC','日间牌桌','Day table'),('#1B2B26','夜间牌桌','Night table')]
+    swatches = ''.join(f'<div><i style="background:{c}"></i><span>{L(z,e)}</span><code>{c}</code></div>' for c,z,e in palette)
     save('design-system',f'''<div data-native="theme" class="rn-theme" data-tone="light">
-      <div class="rn-toolbar">{title('日间与夜间','Day and night')}<div class="rn-controls" hidden><button type="button" data-tone="light" aria-pressed="true">{L('日间','Light')}</button><button type="button" data-tone="dark" aria-pressed="false">{L('夜间','Dark')}</button></div></div>
-      <div class="rn-theme-stage"><div class="rn-lockup">{card()}<div><strong>{L('深圳花牌','3Card Royale')}</strong><span>{L('3Card Royale','Shenzhen Flower Cards')}</span></div></div>
-      <div class="rn-theme-players"><span>{flower()} {L('你 · 红花','You · red')}</span><span>{flower('rn-gold')} {L('对手 · 金花','Rival · gold')}</span></div>
-      {cards([4,18,45])}<p class="rn-theme-wild">{L('花牌','Wild card')} <b>2 ♥</b></p></div>
-      <div class="rn-swatches">{''.join(f'<div><i style="background:{c}"></i><span>{L(z,e)}</span><code>{c}</code></div>' for c,z,e in [('#C5416B','红花','Flower'),('#ECCE80','金牌','Card'),('#16765F','电路板绿','Circuit board'),('#0C2118','夜间','Night')])}</div>
+      <div class="rn-toolbar">{title('花牌的变化','The wild card')}<div class="rn-controls" hidden><button type="button" data-tone="light" aria-pressed="true">{L('日间','Light')}</button><button type="button" data-tone="dark" aria-pressed="false">{L('夜间','Dark')}</button></div></div>
+      <div class="rn-theme-stage">
+        <div class="rn-lockup">{flower()}<strong>{L('深圳花牌','3Card Royale')}</strong></div>
+        <div class="rn-cards">{card(12)}{card(38)}<span class="rn-change">{card(13, True)}{card(25, True)}</span></div>
+        <div class="rn-controls" hidden><button type="button" class="rn-convert" aria-pressed="false" data-revert="{L('还原为红桃 2','Restore the 2 of hearts')}">{L('变成红桃 A','Play as the ace of hearts')}</button></div>
+      </div>
+      <div class="rn-swatches">{swatches}</div>
     </div>''')
 
-    save('finale',f'''<div class="rn-finale">
-      <div class="rn-lockup rn-compact">{card()}<strong>{L('深圳花牌','3Card Royale')}</strong></div>
-      <p class="rn-bloom-title">{L('你，开花了。','You bloomed.')}</p>
-      <div class="rn-stats"><span><b>11</b>{L('局','games')}</span><span><b>7 : 4</b>{L('你 : 对手','you : rival')}</span><span><b>58</b>{L('轮攻防','rounds')}</span></div>
-      <div class="rn-bloom-art"><img src="/js/royale-article/finale-bloom.svg" alt="{L('主花绽放，红花随白鹭散落到深圳天际线。','A central bloom, scattered flowers and egrets above Shenzhen’s flower-lined skyline.')}" width="1080" height="825" loading="lazy"></div>
-      <div class="rn-finale-vine"><img src="/js/royale-article/finale-vine.svg" alt="" width="830" height="108" loading="lazy">
-      <ol class="rn-ranks" aria-label="{L('胜者等级进程，A 级通关','Winner’s rank progression, Ace completed')}">{''.join(f'<li style="left:{(float(e.get("x"))-130)/830*100:.4f}%">{e.text}</li>' for e in poster[vine_start:footer_start] if e.tag == SVG+'text' and e.text != 'A')}<li class="rn-rank-complete" style="left:86.5320%">A</li></ol></div>
-    </div>''')
+    save('finale',capture('result',784,988,L('你，开花了。第一次冲 A 成功。决胜手是四张 5，末局伤势为你 2，对手 5。',
+          'You, in bloom. First Ace attempt won with four fives. Final wounds were two to five.')))
 
     save('wounds',f'''<div class="rn-wounds">{title('用伤牌出牌，伤害不变','Play a wound. Keep the wound count.')}
       <div class="rn-wound-process"><div class="rn-wound-step"><div class="rn-play-union"><div>{label('手牌','Hand')}{cards([4,31])}</div><span class="rn-plus" aria-hidden="true">+</span><div>{label('伤牌','Wound')}{cards([19])}</div></div><div class="rn-bracket"></div><strong>{L('顺子 · 2 分','Straight · 2 points')}</strong></div>
@@ -197,16 +155,25 @@ for LANG in ('en','zh'):
       <div class="rn-publication"><span class="rn-down" aria-hidden="true">↓</span><strong>{L('60 局 → 暂定 Elo → 榜单与试玩','60 games → provisional Elo → leaderboard & play')}</strong></div>
     </div>''')
 
-    # Recorded seed-19 outcomes; keep the entire recap in text rather than cropping a poster.
-    outcomes=[(1,1,'对手换牌 ×1','Rival: 1 swap'),(2,1,'你 +2 伤 · 共 2 伤','You +2 wounds · 2 total'),(3,2,'你换牌 ×2','You: 2 swaps'),(4,2,'对手 +1 伤 · 共 1 伤','Rival +1 wound · 1 total'),(5,3,'对手 +1 伤 · 共 2 伤','Rival +1 wound · 2 total'),(6,3,'你 +1 伤 · 共 3 伤','You +1 wound · 3 total'),(7,4,'你 +1 伤 · 共 4 伤','You +1 wound · 4 total'),(8,4,'对手换牌 ×1','Rival: 1 swap'),(9,5,'对手换牌 ×3','Rival: 3 swaps'),(10,5,'你换牌 ×2','You: 2 swaps'),(11,6,'你换牌 ×2','You: 2 swaps'),(12,6,'对手 +2 伤 · 共 4 伤','Rival +2 wounds · 4 total'),(13,7,'对手 +1 伤 · 共 5 伤','Rival +1 wound · 5 total')]
-    panels=[]
-    recap=f'<div class="rn-two"><div>{label("进攻 · 你", "Attack · you")}{cards([9,2,12])}<p>{L("同花 · 3 分","Flush · 3 points")}</p></div><div>{label("防守 · 对手", "Defense · rival")}{cards([21,20,22])}<p>{L("同花顺 · 4 分","Straight flush · 4 points")}</p></div></div><p class="rn-callout">{L("第 1 次攻防：对手获得 1 次换牌机会。","Encounter 1: your rival earns one swap.")}</p><details class="rn-data"><summary>{L("全部 13 次结果","All 13 outcomes")}</summary><ol class="rn-recap">'+''.join(f'<li><span>{n:02d} · {L("第", "Round ")}{r}{L("轮", "")}</span><strong>{L(z,e)}</strong></li>' for n,r,z,e in outcomes)+'</ol></details>'
-    finish=f'<div class="rn-share-side"><b>{flower("rn-gold")}{L("对手 · 防守", "Rival · defense")}</b>{cards([42,16,3])}<p>{L("三炸 · 5 分", "Three of a kind · 5 points")}</p><div class="rn-wound-row"><span>{L("5 伤", "5 wounds")}</span>{cards([28,17,32,47,1])}</div></div><p class="rn-callout">{L("你打出 1 伤，以 1 伤之差获胜。", "You deal 1 wound and win by 1 wound.")}</p><div class="rn-share-side"><b>{flower()}{L("你 · 进攻", "You · attack")}</b>{cards([31,18,5])}<p>{L("三炸 · 5 分", "Three of a kind · 5 points")}</p><div class="rn-wound-row"><span>{L("4 伤", "4 wounds")}</span>{cards([22,29,48,11])}</div></div>'
-    best=f'<div class="rn-share-side"><b>{flower("rn-gold")}{L("对手 · 防守", "Rival · defense")}</b>{cards([21,17,15])}<p>{L("同花 · 3 分", "Flush · 3 points")}</p></div><p class="rn-callout">{L("三炸对同花，你打出 2 伤。", "Three of a kind against a flush: you deal 2 wounds.")}</p><div class="rn-share-side"><b>{flower()}{L("你 · 进攻", "You · attack")}</b>{cards([20,7,33])}<p>{L("三炸 · 5 分", "Three of a kind · 5 points")}</p></div>'
-    for key,zh,en,body,n in [('recap','本局回顾','Game recap',recap,18),('finish','决胜现场','Final hand',finish,19),('highlight','高光一手','Best play',best,20)]:
-        suffix='' if LANG=='zh' else '-en'
-        panels.append(f'<section class="rn-share-panel" data-share="{key}" id="figure-share-{key}{"-preview" if key == "recap" else ""}{suffix}"><h4>{L(zh,en)}</h4>{body}<p class="rn-note">{L("图", "Figure ")} {n} · {L("种子 19 · 第 1 局 · 等级 2 → 3", "Seed 19 · Game 1 · Level 2 → 3")} · <a href="/img/blog/3card-royale/share-{key}{suffix}.svg">{L("原版海报 ↗", "Original poster ↗")}</a></p></section>')
-    save('sharing',f'<div data-native="sharing" class="rn-sharing">{title("值得留下的那一手", "A play worth keeping")}<div class="rn-controls rn-share-tabs" hidden>'+''.join(f'<button type="button" data-share="{key}" aria-pressed="{str(i==0).lower()}">{L(z,e)}</button>' for i,(key,z,e) in enumerate([('recap','本局回顾','Game recap'),('finish','决胜现场','Final hand'),('highlight','高光一手','Best play')]))+'</div>'+''.join(panels)+'</div>')
+    # Preserve existing deep links while showing the opening, final play and shared result.
+    views = [
+        ('recap','换个出法','What if?', 'review-whatif',960,L(1840,1832),
+         '首手试算，留下花牌，用一对 8 防守，从可换两次牌变成受 2 伤。',
+         'Replay the opening. Saving the wild card and defending with a pair costs two wounds instead of earning two swaps.'),
+        ('finish','决胜手','Final play', 'review-last-clip',960,L(940,936),
+         '四张 5 赢过黑桃 6、7、8 同花顺，造成 2 伤。',
+         'Four fives beat a straight flush of spades, dealing two wounds.'),
+        ('highlight','分享战报','Share image', 'share',1080,1350,
+         '我，开花了。分享战报记录了整场的 11 局、45 轮和决胜手。',
+         'Me, in bloom. The share image records 11 games, 45 rounds and the winning play.')]
+    controls, panels = [], []
+    for i,(key,zh,en,name,width,height,alt_zh,alt_en) in enumerate(views):
+        anchor = 'figure-share-' + key + ('-preview' if key == 'recap' else '') + L('', '-en')
+        controls.append(f'<button type="button" data-share="{key}" aria-controls="{anchor}" aria-pressed="{str(i==0).lower()}">{L(zh,en)}</button>')
+        img = capture(name, width, height, L(alt_zh, alt_en))
+        panels.append(f'<section class="rn-share-panel" data-share="{key}" id="{anchor}"><h4>{L(zh,en)}</h4>{img}</section>')
+    save('sharing', '<div data-native="sharing" class="rn-sharing">'
+         f'<div class="rn-controls rn-share-tabs" hidden>{"".join(controls)}</div>{"".join(panels)}</div>')
 
 # Native card data for the hand table. The SVG export tool also emits these fields.
 hand_ids=[[0,16,46],[5,31,48],[4,18,45],[41,45,49],[4,5,6],[7,20,33],[5,18,31,44],[5,18,31,44,13]]
@@ -215,4 +182,4 @@ rows=json.loads(path.read_text())
 for row,ids in zip(rows,hand_ids):
     row['cards']=[{'rank':RANKS[i%13],'suit':SUITS[i//13],'red':i//13 in [1,3],'wild':row['score']==7 and i==13} for i in ids]
 path.write_text(json.dumps(rows,ensure_ascii=False,indent=2)+'\n')
-print('Generated 24 bilingual native figures, skyline artwork and hand data.')
+print('Generated 24 bilingual native figures and hand data.')

@@ -28,3 +28,16 @@
 .royale-article .royale-depth[open]>summary{margin-bottom:1rem}
 .royale-article .royale-depth>h3{margin-top:1.5rem}
 @media print{.royale-article .royale-depth>summary{break-after:avoid;color:inherit}}
+
+.royale-article .royale-heading h1{text-wrap:balance}
+.royale-article .royale-heading h1 span{display:inline-block}
+.royale-article .royale-meta{display:flex;flex-wrap:wrap;gap:.2rem 1.5rem}
+@media(max-width:540px){
+  .royale-article .royale-heading h1{font-size:clamp(25px,7vw,30px);line-height:1.32}
+  .royale-article .royale-meta{flex-direction:column}
+  .royale-article .royale-toc{display:grid;grid-template-columns:auto auto auto;justify-content:space-between;gap:.25rem .5rem}
+  .royale-article .royale-toc a{padding-block:.25rem}
+}
+@media(max-width:360px){
+  .royale-article .royale-depth>table:not(.royale-policy-results) :is(th,td){font-size:13px;padding-inline:2px}
+}

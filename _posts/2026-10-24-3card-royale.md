@@ -6,19 +6,18 @@ author: "Xiaolong Zhu"
 show_url: true
 tags: ["blog"]
 lang: "en"
-summary: "A two-player game for an ordinary deck: quick tactical encounters, a race to Ace, and an open arena for new opponents."
+summary: "Your opponent plays a flush. Do you spend your wild card now or save it for the counterattack? One hand opens a tour of the game, its 52 Shenzhen landmarks and the AI Arena."
 permalink: "/updates/2026/10/3card-royale/"
 alternate_url: "/zh/updates/2026/10/3card-royale/"
 article_url: "https://lucienzhu.github.io/updates/2026/10/3card-royale/"
-article_image: "/img/blog/3card-royale/cover-en.png"
-extra_css: ["/css/royale-article.css", "/css/royale-experiments.css", "/css/royale-native.css"]
+article_image: "/img/blog/3card-royale/v3-cover-en.png"
+extra_css: ["/css/royale-article.css", "/css/royale-experiments.css", "/css/royale-native.css", "/css/royale-cards.css"]
 extra_js_bottom: ["/js/royale-article/actions.js", "/js/royale-article/experiments.js", "/js/royale-article/native.js"]
 update_id: "3card-royale"
-release_tag: "v1.2.0"
-last_modified_at: "2026-11-08 00:00:00 +0800"
+last_modified_at: "2026-12-19 00:00:00 +0800"
 ---
 
-{% include royale-native.html kind="cover" src="/img/blog/3card-royale/cover-en.svg" caption="One deck. Two players. Three cards. Make them bloom." %}
+{% include royale-native.html kind="cover" src="/img/blog/3card-royale/cover-en.svg" caption="Open the cover and flip the gold 2 of hearts." %}
 
 I wanted a game that two people could reach for during a break: one ordinary deck, a quick start, and enough decisions to make the next game worth playing.
 
@@ -29,9 +28,13 @@ I wanted a game that two people could reach for during a break: one ordinary dec
 
 An ordinary deck gives us a shared vocabulary: pairs, straights, flushes. The interesting part is deciding **when to spend them**.
 
-Suppose I have a strong flush. Playing it now might hurt my opponent, but those cards will be gone when I need to defend. My opponent sees the attack before responding. They can beat it, or accept some damage to keep a better combination for their own attack. Both players attack once before their hands refill, so each choice carries into the next encounter.
+Your opponent leads with the 4, 5 and queen of hearts. That flush is worth three points. You hold two eights, two aces and a wild 2 of hearts. Would you spend the wild card now?
 
-{% include royale-figure.html src="/img/blog/3card-royale/table-light-en.jpg" width="1000" height="900" alt="The rival has played a flush. Your hand is below, with the defense still to choose." caption="Figure 1. A flush is on the table. Spend cards to beat it, or save them for your attack?" %}
+{% include royale-figure.html id="table-light-en" src="/img/blog/3card-royale/v3-table-light-en.png" width="880" height="1402" alt="A heart flush faces two eights and the wild 2 of hearts, which appears on the table as the 8 of spades." caption="Figure 1. The 2 of hearts becomes the 8 of spades on the table. The gold background lets you follow the wild card." %}
+
+Use the wild card as a third eight and you score five. Winning on defense by two earns you two swaps. You still have the ace, jack and ten of diamonds for a flush on your turn.
+
+Defend with the 7 of hearts and both eights instead and you take two wounds. But now the wild card can give you three aces on the counterattack. **Neither hand refills until both players have attacked.** You have to plan your second play while choosing your first.
 
 <details class="royale-depth" markdown="1">
 <summary>The card zones</summary>
@@ -44,35 +47,33 @@ At five wounds, the game ends. The winner moves up the rank track, and the next 
 
 [Hanafuda](https://en.wikipedia.org/wiki/Hanafuda), [Zha Jin Hua](https://baike.sogou.com/m/v7421269.htm "Sogou Baike · Chinese"), [Guandan](https://en.wikipedia.org/wiki/Guandan) and [Balatro](https://en.wikipedia.org/wiki/Balatro) were inspirations: flowers as an identity, three-card combinations, ranks and wild cards, and the pleasure of finding new uses for familiar hands. Here, those ideas serve a duel between two people.
 
-[Try a game →](https://lucienzhu.github.io/3card-royale/?lang=en)
+[Play this opening hand →](https://lucienzhu.github.io/3card-royale/play.html?seed=17&first=1&lang=en)
 
 ## 2. A flower from Shenzhen
 {: #design}
 
 Bougainvillea grows across Shenzhen and is the [city's official flower](https://www.sz.gov.cn/ztfw/gysy/wyw_183970/ywzsk_184570/content/post_12660964.html). Its three coloured bracts suggested a natural companion for a game built around three cards.
 
-Under the flower sits **circuit-board green**. Shenzhen is a city of hardware and fast iteration; I wanted the game to carry that character, with room to slow down and play with a friend.
+I drew the three bracts on the card back and put a gold heart in the center. Turn a card over and you’ll find a sketch of Shenzhen. Put the ace of spades next to the ace of clubs. One tower ends in a sharp point. The other curves inward like a bamboo shoot, the local nickname for China Resources Tower.
 
-{% include royale-native.html kind="identity" src="/img/blog/3card-royale/identity-en.svg" caption="Figure 3. Bougainvillea, a gold card and circuit-board green." %}
+{% include royale-native.html kind="identity" src="/img/blog/3card-royale/identity-en.svg" caption="Figure 3. Four aces, four places. Choose a card to see the landmark up close." %}
 
-The gold card, red flower and gold centers form the mark. On the table, red identifies you and gold identifies your rival. Those roles stay the same in both light and dark themes.
+[The deck](https://lucienzhu.github.io/3card-royale/deck.html?view=all&lang=en) shows 52 places in Shenzhen. I kept the drawings pale and low on each card so the ranks and suits stand out when the cards overlap. Select a card and it lifts slightly above its neighbors.
 
-{% include royale-native.html kind="design-system" src="/img/blog/3card-royale/design-system-en.svg" caption="Figure 4. Day and night. You remain red; your rival remains gold." %}
+{% include royale-native.html kind="design-system" src="/img/blog/3card-royale/design-system-en.svg" caption="Figure 4. Switch between light and dark, then use the wild 2 of hearts to make three aces." %}
 
 <details class="royale-depth" markdown="1">
 <summary>A circuit board you can play on</summary>
 
-Circuit-board mode in Settings gives the playing areas chip pins and connects them with animated traces.
+There’s a nod to Shenzhen’s hardware makers in Settings. Turn on circuit-board mode to see traces connecting the playing areas.
 
-{% include royale-figure.html src="/img/blog/3card-royale/table-pcb-en.jpg" width="1000" height="900" alt="The same game in circuit-board mode, with chip pins and traces around the playing areas." caption="Figure 5. Circuit-board mode on the same table." %}
+{% include royale-figure.html id="table-pcb-en" src="/img/blog/3card-royale/v3-table-pcb-en.png" width="880" height="1402" alt="Circuit traces connect the hand, wound cards and played cards." caption="Figure 5. The same hand in circuit-board mode." %}
 
 </details>
 
-The city returns at the end of a match. The winning cards turn over, gather into a flower, bloom, then scatter towards the skyline. Above them appears **“You bloomed.”** The celebration begins with the hand that earned it.
+Shenzhen Bay returns when you win your own Ace challenge. Three bracts open and the little white flowers at their center merge into a gold heart. Then the game gives you its verdict. **“You, in bloom.”**
 
-{% include royale-native.html kind="finale" src="/img/blog/3card-royale/finale-en.svg" caption="Figure 6. The match ends in bloom. Recorded result: 11 games, 7 : 4, 58 rounds." %}
-
-A single-game victory gets a quieter ending. The full bloom belongs to the journey through Ace.
+{% include royale-native.html kind="finale" src="/img/blog/3card-royale/finale-en.svg" caption="Figure 6. From the opening in Figure 1 to a win on the first Ace attempt. The built-in policy played both sides over 11 games and 45 rounds, finishing 7–4." %}
 
 ## 3. Attack for wounds. Defend for swaps.
 {: #rules}
@@ -113,7 +114,7 @@ Reaching Ace opens the final challenge. Win a game in which you are the Ace chal
 
 The shared wild card follows that journey. It is `♥2` in the first game, then the heart matching the previous winner's new level. After a win that takes someone to 7, both players use `♥7` as the wild card for the next game.
 
-[Full rules](https://lucienzhu.github.io/3card-royale/rules.html?lang=en) · [A4 rules card](https://lucienzhu.github.io/3card-royale/docs/shenzhen-flower-rules-a4.en.pdf)
+[Full rules](https://lucienzhu.github.io/3card-royale/rules.html?lang=en) · [A4 rules card](https://lucienzhu.github.io/3card-royale/v3/rules-print.en.pdf)
 
 ## 4. Policy experiments: which decisions win more games?
 {: #rl}
@@ -156,7 +157,7 @@ The scorer takes a 336-value state and a 72-value move descriptor, with handcraf
 
 The browser and self-play collector use the JavaScript core; Gymnasium uses a native Python core. JavaScript, Python, Rust and C++ implementations are checked against shared replay sequences.
 
-[Action contract and Gym usage](https://github.com/lucienzhu/3card-royale/blob/unify-action-space/docs/ACTIONS.md)
+[Action contract and Gym usage](https://github.com/lucienzhu/3card-royale/blob/main/docs/ACTIONS.md)
 
 </details>
 
@@ -175,7 +176,7 @@ Test accuracy is **89.36% for the scorer's complete move** and **90.44% for the 
 
 The repository includes deterministic data-generation recipes, hashes, checkpoints, training curves and runtime versions. Evaluate newly trained weights under a separate policy ID to keep their results distinct from the supplied baselines.
 
-[Scoring recipe](https://github.com/lucienzhu/3card-royale/tree/unify-action-space/training) · [Autoregressive recipe](https://github.com/lucienzhu/3card-royale/tree/unify-action-space/training/structured)
+[Scoring recipe](https://github.com/lucienzhu/3card-royale/tree/main/training) · [Autoregressive recipe](https://github.com/lucienzhu/3card-royale/tree/main/training/structured)
 
 </details>
 
@@ -210,7 +211,7 @@ Latency is the highest opponent-batch p95 for a complete decision on **Apple M1 
 
 In a direct matchup, the autoregressive model wins **28.8%** against the 256 → 128 scorer. The additional neural report also covers Easy, Random and the registered NN512 scorer. Its 11,000 games overlap the baseline report by 4,000: the two reports contain **26,000 distinct games**.
 
-[Baseline report and reproduction](https://github.com/lucienzhu/3card-royale/tree/unify-action-space/docs/experiments/complete-baseline) · [Additional neural matchups](https://github.com/lucienzhu/3card-royale/tree/unify-action-space/docs/experiments/neural-baselines)
+[Baseline report and reproduction](https://github.com/lucienzhu/3card-royale/tree/main/docs/experiments/complete-baseline) · [Additional neural matchups](https://github.com/lucienzhu/3card-royale/tree/main/docs/experiments/neural-baselines)
 
 </details>
 
@@ -260,16 +261,18 @@ The ladder is also an opponent list. Choose **Play** to challenge a policy direc
 ## 6. Bring a deck—or open the page
 {: #play}
 
-For two people, an ordinary deck and the [A4 rules card](https://lucienzhu.github.io/3card-royale/docs/shenzhen-flower-rules-a4.en.pdf) are enough. For a quick solo game, the browser version has AI opponents, works on mobile and desktop, and needs no account.
+For two people, an ordinary deck and the [A4 rules card](https://lucienzhu.github.io/3card-royale/v3/rules-print.en.pdf) are enough. For a quick solo game, the browser version has AI opponents, works on mobile and desktop, and needs no account.
 
-A short first-visit practice takes you through an attack and a defense. The first real game introduces wound cards and swapping as they arise. Start on Easy, then choose another opponent in Settings; **Arena AI** opens the submitted policies. On mobile, swipe across cards to select a hand.
+On the [home page](https://lucienzhu.github.io/3card-royale/?lang=en#lesson), you can practice attacking, defending and playing a wound card. For a friendly comparison, open the [daily deal](https://lucienzhu.github.io/3card-royale/play.html?daily=1&lang=en) on two devices and see where your choices diverge.
 
-After a game, keep the moment that mattered: the full recap, the final hand, or the biggest hit. Each can be shared as a PNG.
+Remember those two eights? In the replay, you can take the wild card out of your defense and see what would have happened. Skip to the final play and you’ll spot the 5 of diamonds. The card that completed four of a kind came from the wound row.
 
-{% include royale-native.html kind="sharing" src="sharing.svg" caption="Figures 18–20. Three views of the same game: the full recap, final hand and biggest hit. Seed 19, game 1." %}
+Select **Share result** and the closing line changes perspective. **“Me, in bloom.”**
+
+{% include royale-native.html kind="sharing" src="sharing.svg" caption="Figures 18–20. An alternate defense, the winning play and the share image from the same match. Open any image for a closer look." %}
 
 Try a few games with someone. I would love to hear which hand made you want a rematch—and which decision never felt worth taking. Both are useful feedback for the next iteration.
 
 **One deck. Two players. Three cards. Make them bloom.**
 
-[Play →](https://lucienzhu.github.io/3card-royale/?lang=en) · [AI Arena](https://lucienzhu.github.io/3card-royale/arena.html?lang=en) · [Source and rules](https://github.com/lucienzhu/3card-royale)
+[Play →](https://lucienzhu.github.io/3card-royale/?lang=en) · [AI Arena](https://lucienzhu.github.io/3card-royale/arena.html?lang=en) · [Source and rules](https://github.com/lucienzhu/3card-royale) · [Classic](https://lucienzhu.github.io/3card-royale/classic/?lang=en)
