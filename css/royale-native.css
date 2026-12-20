@@ -50,12 +50,27 @@
 .royale-article .rn-zone-rival-hand,.royale-article .rn-zone-your-hand{background:#dce9e1}
 /* Identity and live theme comparison. */
 /* Landmark cards lead to their corresponding exhibits. */
+.royale-article .rn-atlas .rn-toolbar{align-items:center}
+.royale-article .rn-atlas .rn-toolbar a{font-size:14px}
+.royale-article .rn-atlas .rn-controls{display:grid;grid-template-columns:repeat(13,1fr);gap:4px;padding-block:10px;margin-bottom:26px;border-block:1px solid var(--rn-line)}
+.royale-article .rn-atlas .rn-controls button{justify-self:center;border:0;padding:0;min-width:0;width:min(100%,40px);height:40px;border-radius:50%;font:800 17px/1 'Royale Rank',sans-serif}
+.royale-article .rn-atlas .rn-controls button[aria-pressed=true]{background:var(--rn-ink)}
 .royale-article .rn-landmarks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 12px}
 .royale-article .rn-landmarks a{display:flex;align-items:center;flex-direction:column;gap:14px;text-align:center;text-wrap:balance;line-height:1.4;font-size:15px;text-decoration:none}
 .royale-article .rn-landmarks a:hover>span:last-child{text-decoration:underline;text-underline-offset:4px}
 .royale-article .rn-landmarks .rn-card{--rn-card-width:clamp(96px,16vw,160px);transition:transform .2s}
 .royale-article .rn-landmarks a:is(:hover,:focus-visible) .rn-card{transform:translateY(-5px)}
 @media(max-width:650px){.royale-article .rn-landmarks{grid-template-columns:repeat(2,minmax(0,1fr))}.royale-article .rn-landmarks .rn-card{--rn-card-width:min(31vw,145px)}}
+@media(max-width:560px){
+  .royale-article .rn-atlas .rn-toolbar h3{font-size:19px}
+  .royale-article .rn-atlas .rn-controls{grid-template-columns:repeat(7,1fr);margin-bottom:20px}
+  .royale-article .rn-atlas .rn-controls button{height:36px;max-width:36px}
+  .royale-article .rn-landmarks a{font-size:14px;gap:10px}
+}
+@media(max-width:360px){
+  .royale-article .rn-atlas .rn-toolbar{gap:8px}
+  .royale-article .rn-atlas .rn-toolbar h3{font-size:17px}
+}
 .royale-article .rn-theme-stage{padding:28px;border-radius:6px;background:#eaf0ec;color:#1e211f;transition:background .2s,color .2s}
 .royale-article .rn-theme[data-tone=dark] .rn-theme-stage{background:#1b2b26;color:#edf4ef}
 .royale-article .rn-lockup{display:flex;align-items:center;justify-content:center;gap:16px;margin-bottom:28px}

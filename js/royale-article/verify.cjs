@@ -51,3 +51,27 @@ for (const file of ['_posts/2026-10-24-3card-royale.md', '_translations/blog/202
   });
 }
 console.log(`Verified ${examples.length} state fixtures, ${moves} legal moves, all prefix masks, and both evaluation tables.`);
+
+// Compare the no-script aces and printable handouts to a local release.
+if (process.env.ROYALE_GAME) {
+  const game = path.resolve(process.env.ROYALE_GAME, 'v3');
+  const source = fs.readFileSync(path.join(game, 'landmarks.js'), 'utf8');
+  const places = JSON.parse(source.slice(source.indexOf('['), source.lastIndexOf(']') + 1));
+  assert.equal(places.length, 52);
+  for (const lang of ['zh', 'en']) {
+    const html = fs.readFileSync(path.resolve(__dirname, '../../_includes/royale-native/identity-' + lang + '.html'), 'utf8');
+    const aces = Array.from(html.matchAll(/card=(\w+-A)">.*?<\/span><\/span><span>([^<]+)<\/span><\/a>/g));
+    assert.equal(aces.length, 4);
+    for (const [s, suit] of ['spade', 'heart', 'club', 'diamond'].entries()) {
+      assert.equal(aces[s][1], suit + '-A');
+      assert.equal(aces[s][2], places[s * 13 + 12][lang]);
+    }
+  }
+  for (const lang of ['zh-CN', 'en', 'ja', 'ko', 'es']) {
+    for (const sheet of ['atlas', 'card-proof', 'rules-print']) {
+      const name = path.join(game, sheet + '.' + lang + '.pdf');
+      assert.equal(fs.readFileSync(name).toString('ascii', 0, 5), '%PDF-', name);
+    }
+  }
+  console.log('Verified both sets of ace captions and all 15 localized PDF targets.');
+}

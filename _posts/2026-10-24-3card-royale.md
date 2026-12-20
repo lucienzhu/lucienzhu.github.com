@@ -6,15 +6,15 @@ author: "Xiaolong Zhu"
 show_url: true
 tags: ["blog"]
 lang: "en"
-summary: "Your opponent plays a flush. Do you spend your wild card now or save it for the counterattack? One hand opens a tour of the game, its 52 Shenzhen landmarks and the AI Arena."
+summary: "Your opponent plays a flush. Do you spend your wild card now or save it for the counterattack? Try the hand, explore 52 views of Shenzhen and see how different strategies fare in the AI Arena."
 permalink: "/updates/2026/10/3card-royale/"
 alternate_url: "/zh/updates/2026/10/3card-royale/"
 article_url: "https://lucienzhu.github.io/updates/2026/10/3card-royale/"
 article_image: "/img/blog/3card-royale/v3-cover-en.png"
 extra_css: ["/css/royale-article.css", "/css/royale-experiments.css", "/css/royale-native.css", "/css/royale-cards.css"]
-extra_js_bottom: ["/js/royale-article/actions.js", "/js/royale-article/experiments.js", "/js/royale-article/native.js"]
+extra_js_bottom: ["/js/royale-article/actions.js", "/js/royale-article/experiments.js", "/3card-royale/v3/landmarks.js", "/js/royale-article/native.js?v=atlas52"]
 update_id: "3card-royale"
-last_modified_at: "2026-12-19 00:00:00 +0800"
+last_modified_at: "2026-12-21 00:00:00 +0800"
 ---
 
 {% include royale-native.html kind="cover" src="/img/blog/3card-royale/cover-en.svg" caption="Open the cover and flip the gold 2 of hearts." %}
@@ -54,11 +54,17 @@ At five wounds, the game ends. The winner moves up the rank track, and the next 
 
 Bougainvillea grows across Shenzhen and is the [city's official flower](https://www.sz.gov.cn/ztfw/gysy/wyw_183970/ywzsk_184570/content/post_12660964.html). Its three coloured bracts suggested a natural companion for a game built around three cards.
 
-I drew the three bracts on the card back and put a gold heart in the center. Turn a card over and you’ll find a sketch of Shenzhen. Put the ace of spades next to the ace of clubs. One tower ends in a sharp point. The other curves inward like a bamboo shoot, the local nickname for China Resources Tower.
+I drew the three bracts on the back of every card and put a gold heart in the center. Turn the cards over and you’ll find **52 different sketches of Shenzhen**.
 
-{% include royale-native.html kind="identity" src="/img/blog/3card-royale/identity-en.svg" caption="Figure 3. Four aces, four places. Choose a card to see the landmark up close." %}
+Remember the two aces in your opening hand? The ace of spades shows China Resources Tower, known locally as the Bamboo Shoot. On the ace of diamonds, a curved railing leads to the white lighthouse in Shenzhen Bay Park. The other two aces bring in the Ferris wheel at OH Bay and the sweeping roof of Shenzhen Civic Center.
 
-[The deck](https://lucienzhu.github.io/3card-royale/deck.html?view=all&lang=en) shows 52 places in Shenzhen. I kept the drawings pale and low on each card so the ranks and suits stand out when the cards overlap. Select a card and it lifts slightly above its neighbors.
+I gave each suit a theme. Spades trace the skyline, hearts capture everyday life, clubs take in the arts and sports, and diamonds head outdoors. Try the nines and you’ll see Shekou’s cruise terminal alongside the Minghua, the ocean liner at Sea World.
+
+{% include royale-native.html kind="identity" src="/img/blog/3card-royale/identity-en.svg" caption="Figure 3. Pick a rank to see all four suits. Open any card to compare the drawing with a photograph." %}
+
+I also put [the entire deck](https://lucienzhu.github.io/3card-royale/deck.html?view=all&lang=en) on a [map of Shenzhen](https://lucienzhu.github.io/3card-royale/deck.html?view=all&lang=en&map=all). For a winter birdwatching trip, try the [two of diamonds at Shenzhen Talent Park](https://lucienzhu.github.io/3card-royale/deck.html?view=all&lang=en&map=diamond-2). Look for the two peacocks by the lake, then open directions in Amap.
+
+Back at the table, I kept the drawings pale and low on each card so the ranks and suits stand out even when eight cards overlap. Select a card and it lifts slightly above its neighbors.
 
 {% include royale-native.html kind="design-system" src="/img/blog/3card-royale/design-system-en.svg" caption="Figure 4. Switch between light and dark, then use the wild 2 of hearts to make three aces." %}
 
@@ -262,6 +268,8 @@ The ladder is also an opponent list. Choose **Play** to challenge a policy direc
 {: #play}
 
 For two people, an ordinary deck and the [A4 rules card](https://lucienzhu.github.io/3card-royale/v3/rules-print.en.pdf) are enough. For a quick solo game, the browser version has AI opponents, works on mobile and desktop, and needs no account.
+
+{% include royale-print.html %}
 
 On the [home page](https://lucienzhu.github.io/3card-royale/?lang=en#lesson), you can practice attacking, defending and playing a wound card. For a friendly comparison, open the [daily deal](https://lucienzhu.github.io/3card-royale/play.html?daily=1&lang=en) on two devices and see where your choices diverge.
 

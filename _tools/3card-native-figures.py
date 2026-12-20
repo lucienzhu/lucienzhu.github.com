@@ -72,17 +72,24 @@ for LANG in ('en','zh'):
         zones+=f'<div class="rn-zone rn-zone-{key}"><details><summary>{L(zh,en)}</summary><p>{L(desc_zh,desc_en)}</p></details>{art}</div>'
     save('card-zones',f'<div class="rn-zone-map">{label("牌桌示意", "The table")}{title("牌区与信息", "Card zones and visibility")}<div class="rn-zone-grid">{zones}</div></div>')
 
+    # Four aces if scripting is off. The live gallery uses the game's 52 names.
     landmarks = [
-        (12,'平安金融中心','Ping An Finance Center'),
-        (25,'湾区之光','Bay Glory'),
-        (38,'华润大厦','China Resources Tower'),
+        (12,'华润大厦','China Resources Tower'),
+        (25,'欢乐港湾·湾区之光','Bay Glory at OH Bay'),
+        (38,'深圳市民中心','Shenzhen Civic Center'),
         (51,'深圳湾公园','Shenzhen Bay Park')]
     gallery = ''
     for value,zh,en in landmarks:
         key = SUIT_KEYS[value // 13] + '-A'
-        gallery += (f'<a href="{GAME}deck.html?lang={locale}&amp;card={key}">'
+        gallery += (f'<a href="{GAME}deck.html?lang={locale}&amp;view=all&amp;card={key}">'
                     f'{card(value)}<span>{L(zh,en)}</span></a>')
-    save('identity',f'<div class="rn-landmarks">{gallery}</div>')
+    controls = ''.join(f'<button type="button" aria-pressed="{str(r == "A").lower()}">{r}</button>'
+                       for r in [RANKS[-1], *RANKS[:-1]])
+    save('identity',f'''<div class="rn-atlas" data-native="atlas">
+      <div class="rn-toolbar">{title('深圳五十二景','52 views of Shenzhen')}<a href="{GAME}deck.html?lang={locale}&amp;map=all">{L('查看地图','Map')}</a></div>
+      <div class="rn-controls" role="toolbar" aria-label="{L('按点数看牌','Choose a rank')}" hidden>{controls}</div>
+      <div class="rn-landmarks" aria-live="polite" aria-atomic="true">{gallery}</div>
+    </div>''')
 
     palette = [('#C5416B','苞片','Bract'),('#F2CD5D','花心','Heart'),
                ('#EAF0EC','日间牌桌','Day table'),('#1B2B26','夜间牌桌','Night table')]

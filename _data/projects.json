@@ -10,18 +10,18 @@
       "zh": "https://lucienzhu.github.io/3card-royale/?lang=zh-CN"
     },
     "info": {
-      "en": "Game design & development<br><a href=\"https://lucienzhu.github.io/3card-royale/play.html?lang=en\">Play</a> <a href=\"https://lucienzhu.github.io/3card-royale/deck.html?view=all&amp;lang=en\">Deck</a> <a href=\"https://lucienzhu.github.io/3card-royale/rules.html?lang=en\">Rules</a> <a href=\"https://github.com/lucienzhu/3card-royale\">Code</a>",
-      "zh": "玩法设计与开发<br><a href=\"https://lucienzhu.github.io/3card-royale/play.html?lang=zh-CN\">在线试玩</a> <a href=\"https://lucienzhu.github.io/3card-royale/deck.html?view=all&amp;lang=zh-CN\">牌面图鉴</a> <a href=\"https://lucienzhu.github.io/3card-royale/rules.html?lang=zh-CN\">规则</a> <a href=\"https://github.com/lucienzhu/3card-royale\">代码</a>"
+      "en": "Game design & development<br><a href=\"https://lucienzhu.github.io/3card-royale/play.html?lang=en\">Play</a> <a href=\"https://lucienzhu.github.io/3card-royale/deck.html?view=all&amp;lang=en\">Deck</a> <a href=\"https://lucienzhu.github.io/3card-royale/deck.html?lang=en&amp;map=all\">Map</a> <a href=\"https://lucienzhu.github.io/3card-royale/rules.html?lang=en\">Rules</a> <a href=\"https://github.com/lucienzhu/3card-royale\">Code</a>",
+      "zh": "玩法设计与开发<br><a href=\"https://lucienzhu.github.io/3card-royale/play.html?lang=zh-CN\">试玩</a> <a href=\"https://lucienzhu.github.io/3card-royale/deck.html?view=all&amp;lang=zh-CN\">图鉴</a> <a href=\"https://lucienzhu.github.io/3card-royale/deck.html?lang=zh-CN&amp;map=all\">地图</a> <a href=\"https://lucienzhu.github.io/3card-royale/rules.html?lang=zh-CN\">规则</a> <a href=\"https://github.com/lucienzhu/3card-royale\">代码</a>"
     },
     "en": {
       "title": "3Card Royale",
       "date": "2024–2026",
-      "description": "Two players race from 2 to Ace, three cards at a time. The deck features 52 landmarks in Shenzhen. Play in five languages or build an AI opponent with the open-source SDKs and reinforcement learning environment."
+      "description": "Two players race from 2 to Ace, three cards at a time. Explore 52 sketches of Shenzhen alongside photographs and a city map. Play in five languages or build an AI opponent with the open-source SDKs and reinforcement learning environment."
     },
     "zh": {
       "title": "深圳花牌 · 3Card Royale",
       "date": "2024–2026 年",
-      "description": "两人用三张牌轮流攻防，从 2 一路打到 A。52 张牌，各画一处深圳风景。网页版支持五种语言，也开源了游戏 SDK 和强化学习环境。"
+      "description": "两人用三张牌轮流攻防，从 2 一路打到 A。52 张牌各画一处深圳风景，点开就能对照实景、查看地图和导航。网页版支持五种语言，也开源了游戏 SDK 和强化学习环境。"
     },
     "tags": [
       "rl",

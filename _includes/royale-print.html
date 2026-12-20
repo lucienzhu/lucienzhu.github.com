@@ -1,0 +1,24 @@
+{% assign editions = 'zh-CN|简体中文,en|English,ja|日本語,ko|한국어,es|Español' | split: ',' %}
+{% assign sheets = 'atlas,card-proof,rules-print' | split: ',' %}
+{% assign labels = 'Atlas,Samples,Rules' | split: ',' %}
+{% if page.lang == 'zh-CN' %}{% assign labels = '图鉴,牌面样张,规则卡' | split: ',' %}{% endif %}
+<details class="royale-depth rn-print" id="print-editions">
+  <summary>{% if page.lang == 'zh-CN' %}下载图鉴、牌面样张和规则卡（五种语言 PDF）{% else %}Print the atlas, sample cards and rules in five languages (PDF){% endif %}</summary>
+  <table>
+    <thead><tr>
+      <th scope="col">{% if page.lang == 'zh-CN' %}语言{% else %}Language{% endif %}</th>
+      {% for label in labels %}<th scope="col">{{ label }}</th>{% endfor %}
+    </tr></thead>
+    <tbody>
+    {% for edition in editions %}
+      {% assign parts = edition | split: '|' %}
+      <tr>
+        <th scope="row" lang="{{ parts.first }}">{{ parts.last }}</th>
+        {% for sheet in sheets %}
+          <td><a href="https://lucienzhu.github.io/3card-royale/v3/{{ sheet }}.{{ parts.first }}.pdf" hreflang="{{ parts.first }}" aria-label="{{ parts.last }} · {{ labels[forloop.index0] }} PDF">{% if forloop.first %}A3{% else %}A4{% endif %}</a></td>
+        {% endfor %}
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</details>
