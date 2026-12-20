@@ -14,7 +14,7 @@ layout: default
         {% if page.release_tag %}<a href="https://github.com/lucienzhu/3card-royale/releases/tag/{{ page.release_tag }}">{{ page.release_tag }}</a>{% endif %}
       </p>
       <nav class="royale-toc" aria-label="{% if page.lang == 'zh-CN' %}文章目录{% else %}In this article{% endif %}">
-        {% if page.lang == 'zh-CN' %}<a href="#origin">起心动念</a><a href="#design">设计理念</a><a href="#rules">规则与对局</a><a href="#rl">策略实验</a><a href="#arena">竞技场</a><a href="#play">体验</a>{% else %}<a href="#origin">Motivation</a><a href="#design">Design</a><a href="#rules">The game</a><a href="#rl">Experiments</a><a href="#arena">AI Arena</a><a href="#play">Try it</a>{% endif %}
+        {% if page.lang == 'zh-CN' %}<a href="#origin">起心动念</a><a href="#design">牌面与设计</a><a href="#rules">规则与对局</a><a href="#rl">策略实验</a><a href="#arena">竞技场</a><a href="#play">体验</a>{% else %}<a href="#origin">Motivation</a><a href="#design">The deck</a><a href="#rules">The game</a><a href="#rl">Experiments</a><a href="#arena">AI Arena</a><a href="#play">Try it</a>{% endif %}
       </nav>
     </header>
     {{ content }}

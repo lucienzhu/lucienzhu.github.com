@@ -35,6 +35,48 @@
     printStates.clear();
   });
 
+  article.querySelectorAll('[data-native="atlas"]').forEach(figure => {
+    const places = window.SZLandmarks;
+    if (!Array.isArray(places) || places.length !== 52) return;
+    const lang = article.lang === 'zh-CN' ? 'zh' : 'en';
+    const controls = figure.querySelector('.rn-controls');
+    const buttons = Array.from(controls.querySelectorAll('button'));
+    const cards = figure.querySelectorAll('.rn-landmarks a');
+    const select = button => {
+      const rank = button.textContent;
+      // The game indexes each suit from 2 to A. The gallery starts with aces.
+      const offset = (buttons.indexOf(button) + 12) % 13;
+      buttons.forEach(item => {
+        item.tabIndex = item === button ? 0 : -1;
+        item.setAttribute('aria-pressed', String(item === button));
+      });
+      cards.forEach((link, suit) => {
+        const face = link.querySelector('.rn-card');
+        const url = new URL(link.href);
+        const key = url.searchParams.get('card').split('-')[0] + '-' + rank;
+        url.searchParams.set('card', key);
+        link.href = url.href;
+        face.dataset.rank = rank;
+        face.setAttribute('aria-label', rank + face.dataset.suit);
+        face.querySelector('b').textContent = rank;
+        face.style.setProperty('--plate', 'url(/3card-royale/v3/landmarks/' + key + '.svg)');
+        link.lastElementChild.textContent = places[suit * 13 + offset][lang];
+      });
+    };
+    controls.hidden = false;
+    select(buttons[0]);
+    buttons.forEach(button => button.addEventListener('click', () => select(button)));
+    controls.addEventListener('keydown', event => {
+      const index = buttons.indexOf(event.target);
+      const dest = { ArrowLeft: index - 1, ArrowRight: index + 1, Home: 0, End: buttons.length - 1 }[event.key];
+      if (!Number.isInteger(dest)) return;
+      event.preventDefault();
+      const button = buttons[(dest + buttons.length) % buttons.length];
+      select(button);
+      button.focus();
+    });
+  });
+
   article.querySelectorAll('[data-native="theme"]').forEach(figure => {
     const controls = figure.querySelector('.rn-controls');
     controls.hidden = false;

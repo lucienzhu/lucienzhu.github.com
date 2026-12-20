@@ -27,6 +27,10 @@
 .royale-article .royale-depth>summary:focus-visible{outline:2px solid #b2365a;outline-offset:4px;border-radius:2px}
 .royale-article .royale-depth[open]>summary{margin-bottom:1rem}
 .royale-article .royale-depth>h3{margin-top:1.5rem}
+.royale-article .rn-print table{display:table;margin:0;width:100%}
+.royale-article .rn-print :is(td,th):not(:first-child){text-align:center}
+.royale-article .rn-print td{padding:0}
+.royale-article .rn-print a{display:block;padding:.8rem 0;text-decoration:underline;text-underline-offset:3px}
 @media print{.royale-article .royale-depth>summary{break-after:avoid;color:inherit}}
 
 .royale-article .royale-heading h1{text-wrap:balance}

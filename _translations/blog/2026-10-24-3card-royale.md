@@ -6,15 +6,15 @@ author: "Xiaolong Zhu"
 show_url: true
 tags: ["blog"]
 lang: "zh-CN"
-summary: "对手打出同花，手里的红桃 2 该现在用，还是留给反攻？从一手牌说起，聊聊这款双人游戏、牌面上的 52 处深圳风景和 AI 竞技场。"
+summary: "对手打出同花，手里的红桃 2 该现在用，还是留给反攻？试试这手牌，翻看 52 幅深圳小景，再去 AI 竞技场看看不同策略的胜率。"
 permalink: "/zh/updates/2026/10/3card-royale/"
 alternate_url: "/updates/2026/10/3card-royale/"
 article_url: "https://lucienzhu.github.io/zh/updates/2026/10/3card-royale/"
 article_image: "/img/blog/3card-royale/v3-cover-zh.png"
 extra_css: ["/css/royale-article.css", "/css/royale-experiments.css", "/css/royale-native.css", "/css/royale-cards.css"]
-extra_js_bottom: ["/js/royale-article/actions.js", "/js/royale-article/experiments.js", "/js/royale-article/native.js"]
+extra_js_bottom: ["/js/royale-article/actions.js", "/js/royale-article/experiments.js", "/3card-royale/v3/landmarks.js", "/js/royale-article/native.js?v=atlas52"]
 update_id: "3card-royale"
-last_modified_at: "2026-12-19 00:00:00 +0800"
+last_modified_at: "2026-12-21 00:00:00 +0800"
 original_url: "/updates/2026/10/3card-royale/"
 ---
 
@@ -55,11 +55,17 @@ original_url: "/updates/2026/10/3card-royale/"
 
 三角梅开遍深圳，也是[深圳的市花](https://www.sz.gov.cn/ztfw/gysy/wyw_183970/ywzsk_184570/content/post_12660964.html)。三片彩色苞片围成一朵花，自然呼应了三张牌的玩法。
 
-我把三片苞片画在牌背上，花心留给一颗金色的红桃。翻过来，牌面下方还有一幅小画。把黑桃 A 和梅花 A 放在一起，一座塔顶折出尖角，一座收成圆弧。熟悉深圳的人大概已经认出了平安金融中心和「春笋」。
+我把三片苞片画在牌背上，花心留给一颗金色的红桃。整副牌背面都一样，翻过来却是 **52 幅不同的深圳小景**。
 
-{% include royale-native.html kind="identity" src="/img/blog/3card-royale/identity.svg" caption="图 3 · 四张 A。点开其中一张，就能在图鉴里看到这处风景。" %}
+还记得刚才手里的两张 A 吗？黑桃 A 是华润大厦，深圳人叫它「春笋」。方块 A 上，弧形栏杆一直通到深圳湾公园的白色灯塔。再找出另外两张 A，就凑齐了欢乐港湾的摩天轮和市民中心舒展的屋顶。
 
-[整副牌](https://lucienzhu.github.io/3card-royale/deck.html?view=all&lang=zh-CN)画了深圳的 52 个地方。我把风景压在牌面下半部，颜色也放得很淡。手牌叠在一起时，先读到左上角的点数和花色。选中一张牌，它会轻轻抬起。
+我给四种花色各选了一个主题。黑桃画城市轮廓，红桃画人间烟火，梅花画文体场馆，方块画山海公园。试试把点数换成 9，蛇口邮轮母港和海上世界的明华轮就挨在了一起。
+
+{% include royale-native.html kind="identity" src="/img/blog/3card-royale/identity.svg" caption="图 3 · 选一个点数，看四种花色。点开任意一张牌，就能把插画和实景照片放在一起对照。" %}
+
+我也把[整副牌](https://lucienzhu.github.io/3card-royale/deck.html?view=all&lang=zh-CN)标在了[深圳地图](https://lucienzhu.github.io/3card-royale/deck.html?view=all&lang=zh-CN&map=all)上。比如想去看鸟，就点开[方块 2 的深圳人才公园](https://lucienzhu.github.io/3card-royale/deck.html?view=all&lang=zh-CN&map=diamond-2)，看看孔雀亭前的那对剪影，再从地图打开高德导航。
+
+回到牌桌，风景就退到下半张牌，颜色也放得很淡。这样即使八张手牌叠在一起，左上角的点数和花色也一目了然。选中一张牌，它会轻轻抬起。
 
 {% include royale-native.html kind="design-system" src="/img/blog/3card-royale/design-system.svg" caption="图 4 · 切换日间和夜间牌桌，试试用红桃 2 补成三张 A。" %}
 
@@ -263,6 +269,8 @@ GameCore 负责规则，策略负责选动作。普通策略只能看到自己�
 {: #play}
 
 两个人玩，有一副普通扑克和 [A4 规则卡](https://lucienzhu.github.io/3card-royale/v3/rules-print.zh-CN.pdf) 就够了。一个人想试试，可以打开网页版和 AI 对战，手机、桌面都能玩，无需注册。
+
+{% include royale-print.html %}
 
 第一次玩，可以在[首页试牌](https://lucienzhu.github.io/3card-royale/?lang=zh-CN#lesson)，练习进攻、防守和使用伤牌。想和朋友比比不同的出法，也可以各自打开[每日一局](https://lucienzhu.github.io/3card-royale/play.html?daily=1&lang=zh-CN)，从同一副起手牌出发。
 
