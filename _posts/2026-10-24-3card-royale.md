@@ -6,7 +6,7 @@ author: "Xiaolong Zhu"
 show_url: true
 tags: ["blog"]
 lang: "en"
-summary: "Your opponent plays a flush. Do you spend your wild card now or save it for the counterattack? Try the hand, explore 52 views of Shenzhen and see how different strategies fare in the AI Arena."
+summary: "Your opponent plays a flush. Spend the wild 2 of hearts now or save it for the counterattack? One hand leads into the rules, the flowers hidden in 52 views of Shenzhen and the AI opponents I trained."
 permalink: "/updates/2026/10/3card-royale/"
 alternate_url: "/zh/updates/2026/10/3card-royale/"
 article_url: "https://lucienzhu.github.io/updates/2026/10/3card-royale/"
@@ -14,14 +14,17 @@ article_image: "/img/blog/3card-royale/v3-cover-en.png"
 extra_css: ["/css/royale-article.css", "/css/royale-experiments.css", "/css/royale-native.css", "/css/royale-cards.css"]
 extra_js_bottom: ["/js/royale-article/actions.js", "/js/royale-article/experiments.js", "/3card-royale/v3/landmarks.js", "/js/royale-article/native.js?v=atlas52"]
 update_id: "3card-royale"
-last_modified_at: "2026-12-21 00:00:00 +0800"
+release_tag: "v1.3.0"
+last_modified_at: "2026-12-27 00:00:00 +0800"
 ---
 
 {% include royale-native.html kind="cover" src="/img/blog/3card-royale/cover-en.svg" caption="Open the cover and flip the gold 2 of hearts." %}
 
-I wanted a game that two people could reach for during a break: one ordinary deck, a quick start, and enough decisions to make the next game worth playing.
+I first called the game 金花大乱斗. I wanted two people to pick up an ordinary deck during a break, play a quick game and still be thinking about one hand afterward.
 
-**3Card Royale**, also called **Shenzhen Flower Cards** (深圳花牌), grew out of that idea. Each short game turns on attack and defense. Across a match, both players climb from 2 to Ace. A single good hand can win an encounter; reaching the finish takes several games.
+Today it’s called **3Card Royale**, also known as **Shenzhen Flower Cards** (深圳花牌). I made every wound a face-up card you can play. The card that brings you within one wound of defeat might just win you the match.
+
+[Watch the 60-second trailer](https://lucienzhu.github.io/3card-royale/assets/3card-royale-trailer.mp4?v=4d8a5eb9c16a) · [Play now](https://lucienzhu.github.io/3card-royale/?lang=en)
 
 ## 1. A short game, a longer goal
 {: #origin}
@@ -52,9 +55,9 @@ At five wounds, the game ends. The winner moves up the rank track, and the next 
 ## 2. A flower from Shenzhen
 {: #design}
 
-Bougainvillea grows across Shenzhen and is the [city's official flower](https://www.sz.gov.cn/ztfw/gysy/wyw_183970/ywzsk_184570/content/post_12660964.html). Its three coloured bracts suggested a natural companion for a game built around three cards.
+Bougainvillea grows across Shenzhen and is the [city's official flower](https://www.sz.gov.cn/ztfw/gysy/wyw_183970/ywzsk_184570/content/post_12660964.html). Its three colorful bracts suggested a natural companion for a game built around three cards.
 
-I drew the three bracts on the back of every card and put a gold heart in the center. Turn the cards over and you’ll find **52 different sketches of Shenzhen**.
+I drew those three bracts around a gold heart on the back of every card. Look through [the deck](https://lucienzhu.github.io/3card-royale/deck.html?view=all&lang=en) and you’ll find **52 different views of Shenzhen**. I tucked bougainvillea into each one, sometimes just a fleck of red.
 
 Remember the two aces in your opening hand? The ace of spades shows China Resources Tower, known locally as the Bamboo Shoot. On the ace of diamonds, a curved railing leads to the white lighthouse in Shenzhen Bay Park. The other two aces bring in the Ferris wheel at OH Bay and the sweeping roof of Shenzhen Civic Center.
 
@@ -62,7 +65,7 @@ I gave each suit a theme. Spades trace the skyline, hearts capture everyday life
 
 {% include royale-native.html kind="identity" src="/img/blog/3card-royale/identity-en.svg" caption="Figure 3. Pick a rank to see all four suits. Open any card to compare the drawing with a photograph." %}
 
-I also put [the entire deck](https://lucienzhu.github.io/3card-royale/deck.html?view=all&lang=en) on a [map of Shenzhen](https://lucienzhu.github.io/3card-royale/deck.html?view=all&lang=en&map=all). For a winter birdwatching trip, try the [two of diamonds at Shenzhen Talent Park](https://lucienzhu.github.io/3card-royale/deck.html?view=all&lang=en&map=diamond-2). Look for the two peacocks by the lake, then open directions in Amap.
+Take a closer look at the [2 of diamonds](https://lucienzhu.github.io/3card-royale/deck.html?view=all&lang=en&card=diamond-2). It shows Shenzhen Talent Park. Look past the two white peacocks at Peacock Pavilion and you’ll find a few flowers under the trees in the distance. For a winter walk to see the migratory birds, find the park on the [Shenzhen map](https://lucienzhu.github.io/3card-royale/deck.html?view=all&lang=en&map=diamond-2) and open directions in Google Maps.
 
 Back at the table, I kept the drawings pale and low on each card so the ranks and suits stand out even when eight cards overlap. Select a card and it lifts slightly above its neighbors.
 
@@ -137,7 +140,7 @@ GameCore runs the rules; a policy chooses moves. Ordinary policies see their own
 
 A **whole-move scorer** compares all legal plays and chooses the highest-scoring one. An **autoregressive policy** builds a move token by token: choose an operation, then cards or a swap target. Both return the same complete action to the engine.
 
-I trained models of both kinds to imitate a frozen rule-based teacher, **SDK Code AI**. These are behavior-cloning baselines, not models trained from game rewards. The environment supports reinforcement learning as a next step.
+I trained both models to imitate a fixed rule-based teacher, **SDK Code AI**. This approach is called behavior cloning. The same environment supports reinforcement learning if you want to train an opponent using wins and losses as rewards.
 
 <details class="royale-depth" markdown="1">
 <summary>Inside a decision: observation, action and networks</summary>
@@ -188,7 +191,7 @@ The repository includes deterministic data-generation recipes, hashes, checkpoin
 
 ### What the experiments show
 
-Against the browser's Hard opponent, the 256 → 128 scorer wins **42.6%** of games; the autoregressive model wins **23.9%**. Each result uses 1,000 games with the same 500 seeds, swapped seats, balanced first attackers and level-2 starts.
+Against the browser’s **Code AI**, the 256 → 128 scorer won **42.6%** of games and the autoregressive model won **23.9%**. That opponent was called **Hard** at the time and now appears as **Standard AI**. Each matchup used the same 500 seeds twice, with seats swapped, first attacks balanced and both players starting at level 2.
 
 {% include royale-experiment.html kind="evaluation" src="/img/blog/3card-royale/win-rates-en.svg" width="864" height="576" alt="Win rates for public-information policies against browser Code AI and SDK Code AI, on the same 500 paired seeds." caption="Figure 16. Win rates on the same deals. Each bar represents 1,000 games; the axis spans 0–100%." %}
 
@@ -211,7 +214,7 @@ Whole-move scoring performs better here. This compares these training recipes, n
 <details class="royale-depth" markdown="1">
 <summary>Evaluation conditions and complete records</summary>
 
-**Code AI** is the browser's Hard policy; **SDK Code AI** is the frozen training teacher. Every reported matchup uses 1,000 individual games. All **19,000 games** in the baseline report completed without illegal actions or truncation. **Godlike** sees the rival's hand and is excluded from the public-information ladder.
+Each matchup in the table covers 1,000 individual games. All **19,000 games** in the baseline report finished without illegal actions or truncation. **Godlike** can see its opponent’s hand and is excluded from the public-information ladder.
 
 Latency is the highest opponent-batch p95 for a complete decision on **Apple M1 / Node 22 / single-thread WASM**. It includes encoding and all inference calls, excluding initial loading and inter-thread messaging. It is not a mobile benchmark. ONNX sizes cover model weights.
 
@@ -221,7 +224,7 @@ In a direct matchup, the autoregressive model wins **28.8%** against the 256 →
 
 </details>
 
-The next question is whether learning several good alternatives—or optimizing wins rather than agreement with a teacher—produces better decisions. Gym supports individual games and full matches through Ace; the current training recipes use individual games.
+To [train your own AI](https://github.com/lucienzhu/3card-royale/tree/main/training), you can start with a single game and then try a full match from 2 to Ace. Gym supports both tasks. I used single games for the experiments here.
 
 ## 5. An open table for new opponents
 {: #arena}
@@ -260,7 +263,7 @@ The evaluator fits one rating to the outcomes using the Elo win-probability curv
 ### Pick an AI. Play a game.
 {: #ladder}
 
-The ladder is also an opponent list. Choose **Play** to challenge a policy directly in the browser. Your games do not change its rating.
+Free play starts against Standard AI. You can switch opponents in **Settings → Opponent** or choose **Play** on the ladder below to challenge a particular policy. Playing a game won’t change its rating.
 
 {% include royale-ladder.html %}
 
@@ -271,15 +274,17 @@ For two people, an ordinary deck and the [A4 rules card](https://lucienzhu.githu
 
 {% include royale-print.html %}
 
-On the [home page](https://lucienzhu.github.io/3card-royale/?lang=en#lesson), you can practice attacking, defending and playing a wound card. For a friendly comparison, open the [daily deal](https://lucienzhu.github.io/3card-royale/play.html?daily=1&lang=en) on two devices and see where your choices diverge.
+On the [home page](https://lucienzhu.github.io/3card-royale/?lang=en#lesson), you can practice attacking, defending and playing a wound card. For a friendly comparison, open the [Daily deal](https://lucienzhu.github.io/3card-royale/play.html?daily=1&lang=en) on two devices and see where your choices diverge.
 
-Remember those two eights? In the replay, you can take the wild card out of your defense and see what would have happened. Skip to the final play and you’ll spot the 5 of diamonds. The card that completed four of a kind came from the wound row.
+Remember those two eights? In the replay, try defending with the 7 of hearts in place of the wild 2. Then skip to the winning play and see where the 5 of diamonds came from.
 
 Select **Share result** and the closing line changes perspective. **“Me, in bloom.”**
 
 {% include royale-native.html kind="sharing" src="sharing.svg" caption="Figures 18–20. An alternate defense, the winning play and the share image from the same match. Open any image for a closer look." %}
 
-Try a few games with someone. I would love to hear which hand made you want a rematch—and which decision never felt worth taking. Both are useful feedback for the next iteration.
+With [v1.3.0](https://github.com/lucienzhu/3card-royale/releases/tag/v1.3.0) out, my work on the game is complete.
+
+I’ll leave you with that 5 of diamonds. It came in as a wound. Played back across the table, it completed four of a kind and won the match.
 
 **One deck. Two players. Three cards. Make them bloom.**
 

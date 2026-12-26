@@ -6,7 +6,7 @@ author: "Xiaolong Zhu"
 show_url: true
 tags: ["blog"]
 lang: "zh-CN"
-summary: "对手打出同花，手里的红桃 2 该现在用，还是留给反攻？试试这手牌，翻看 52 幅深圳小景，再去 AI 竞技场看看不同策略的胜率。"
+summary: "对手打出同花，红桃 2 该现在用，还是留给反攻？从这一手说起，聊聊伤牌、藏在 52 幅深圳小景里的三角梅，以及我训练的 AI 对手。"
 permalink: "/zh/updates/2026/10/3card-royale/"
 alternate_url: "/updates/2026/10/3card-royale/"
 article_url: "https://lucienzhu.github.io/zh/updates/2026/10/3card-royale/"
@@ -14,15 +14,18 @@ article_image: "/img/blog/3card-royale/v3-cover-zh.png"
 extra_css: ["/css/royale-article.css", "/css/royale-experiments.css", "/css/royale-native.css", "/css/royale-cards.css"]
 extra_js_bottom: ["/js/royale-article/actions.js", "/js/royale-article/experiments.js", "/3card-royale/v3/landmarks.js", "/js/royale-article/native.js?v=atlas52"]
 update_id: "3card-royale"
-last_modified_at: "2026-12-21 00:00:00 +0800"
+release_tag: "v1.3.0"
+last_modified_at: "2026-12-27 00:00:00 +0800"
 original_url: "/updates/2026/10/3card-royale/"
 ---
 
 {% include royale-native.html kind="cover" src="/img/blog/3card-royale/cover.svg" caption="点开封面，试着翻一下金色的红桃 2。" %}
 
-我想做一个闲下来就能和伙伴开玩的双人游戏：一副普通扑克牌，容易上手，打过几局之后，仍然有值得琢磨的选择。
+最早，我给这个游戏起的名字是「金花大乱斗」。我想让两个人拿一副普通扑克牌，趁休息的工夫就能开局。打完了，还会惦记刚才那一手。
 
-这就是**深圳花牌（3Card Royale）**的起点。小局里，两个人交替攻防，争取打好眼前这一手；整场里，双方从 2 向 A 升级。一手好牌能赢下一次攻防，要走到终点，还得赢下几局。
+现在，它叫**深圳花牌（3Card Royale）**。我把每一伤都变成了一张能打的明牌。有时，让你差一点就输掉这一局的那张牌，恰好能帮你赢下整场。
+
+[看 60 秒英文预告片](https://lucienzhu.github.io/3card-royale/assets/3card-royale-trailer.mp4?v=4d8a5eb9c16a) · [上桌试打](https://lucienzhu.github.io/3card-royale/?lang=zh-CN)
 
 ## 1. 短局有快乐，整场有目标
 {: #origin}
@@ -55,7 +58,7 @@ original_url: "/updates/2026/10/3card-royale/"
 
 三角梅开遍深圳，也是[深圳的市花](https://www.sz.gov.cn/ztfw/gysy/wyw_183970/ywzsk_184570/content/post_12660964.html)。三片彩色苞片围成一朵花，自然呼应了三张牌的玩法。
 
-我把三片苞片画在牌背上，花心留给一颗金色的红桃。整副牌背面都一样，翻过来却是 **52 幅不同的深圳小景**。
+我把三片苞片画在牌背上，花心留给一颗金色的红桃。翻看[整副牌](https://lucienzhu.github.io/3card-royale/deck.html?view=all&lang=zh-CN)，你会看到 **52 幅不同的深圳小景**。我在每幅画里都藏了三角梅，有时只露出一点红。
 
 还记得刚才手里的两张 A 吗？黑桃 A 是华润大厦，深圳人叫它「春笋」。方块 A 上，弧形栏杆一直通到深圳湾公园的白色灯塔。再找出另外两张 A，就凑齐了欢乐港湾的摩天轮和市民中心舒展的屋顶。
 
@@ -63,9 +66,9 @@ original_url: "/updates/2026/10/3card-royale/"
 
 {% include royale-native.html kind="identity" src="/img/blog/3card-royale/identity.svg" caption="图 3 · 选一个点数，看四种花色。点开任意一张牌，就能把插画和实景照片放在一起对照。" %}
 
-我也把[整副牌](https://lucienzhu.github.io/3card-royale/deck.html?view=all&lang=zh-CN)标在了[深圳地图](https://lucienzhu.github.io/3card-royale/deck.html?view=all&lang=zh-CN&map=all)上。比如想去看鸟，就点开[方块 2 的深圳人才公园](https://lucienzhu.github.io/3card-royale/deck.html?view=all&lang=zh-CN&map=diamond-2)，看看孔雀亭前的那对剪影，再从地图打开高德导航。
+试着翻到[方块 2](https://lucienzhu.github.io/3card-royale/deck.html?view=all&lang=zh-CN&card=diamond-2)。这是深圳人才公园。越过孔雀亭前的两只白孔雀，往远处的树下一看，就能找到那几朵小花。冬天想去湖边看候鸟，可以在[深圳地图](https://lucienzhu.github.io/3card-royale/deck.html?view=all&lang=zh-CN&map=diamond-2)上点开高德导航。
 
-回到牌桌，风景就退到下半张牌，颜色也放得很淡。这样即使八张手牌叠在一起，左上角的点数和花色也一目了然。选中一张牌，它会轻轻抬起。
+回到牌桌，我把风景留在下半张牌，颜色放得很淡。即使八张手牌叠在一起，左上角的点数和花色也一目了然。选中一张牌，它会轻轻抬起。
 
 {% include royale-native.html kind="design-system" src="/img/blog/3card-royale/design-system.svg" caption="图 4 · 切换日间和夜间牌桌，试试用红桃 2 补成三张 A。" %}
 
@@ -138,7 +141,7 @@ GameCore 负责规则，策略负责选动作。普通策略只能看到自己�
 
 **整手评分**先列出合法动作，给每一手打分，再选最高分。**自回归**则逐步构造动作：先选操作，再选牌或换牌目标。两者最终交给引擎的，都是同一种完整动作。
 
-我训练了这两类模型，模仿固定的规则策略 **SDK Code AI**。它们目前是行为克隆基线，还没有根据输赢奖励做强化学习；环境为后续 RL 实验保留了入口。
+我用行为克隆训练这两类模型，让它们模仿固定的规则策略 **SDK Code AI** 出牌。同一套环境也支持强化学习，可以用输赢作为奖励。
 
 <details class="royale-depth" markdown="1">
 <summary>一个决策的内部：观察、动作与网络</summary>
@@ -189,7 +192,7 @@ GameCore 负责规则，策略负责选动作。普通策略只能看到自己�
 
 ### 实验告诉了我们什么
 
-对网页困难档 Code AI，256 → 128 整手评分模型的胜率是 **42.6%**，自回归模型是 **23.9%**。每组打 1,000 小局，使用同一批 500 个种子，交换座位、平衡先攻，从 2 级开始。
+对阵网页版的 **Code AI**，256 → 128 整手评分模型的胜率是 **42.6%**，自回归模型是 **23.9%**。当时的「困难」档，现在叫「标准 AI」。每组打 1,000 小局，使用同一批 500 个种子，交换座位、平衡先攻，从 2 级开始。
 
 {% include royale-experiment.html kind="evaluation" src="/img/blog/3card-royale/win-rates.svg" width="864" height="576" alt="公开信息策略，在相同 500 个配对种子下对战网页 Code AI 与 SDK Code AI 的胜率。" caption="图 16 · 同一批发牌下的胜率。每条对应 1,000 局，横轴为完整的 0–100%。" %}
 
@@ -212,7 +215,7 @@ GameCore 负责规则，策略负责选动作。普通策略只能看到自己�
 <details class="royale-depth" markdown="1">
 <summary>评测条件与完整记录</summary>
 
-**Code AI** 是网页困难档，**SDK Code AI** 是固定的训练老师。表中每组对战 1,000 小局，基线报告共 **19,000 局**，均正常结束，无非法动作或截断。**Godlike** 可以看到对手手牌，不参与普通信息天梯。
+表中每组对战 1,000 小局，基线报告共 **19,000 局**，均正常结束，无非法动作或截断。**明牌 AI（Godlike）** 能看到对手手牌，不参与公开信息天梯。
 
 延迟取各对手批次中最高的整次决策 p95，环境为 **Apple M1 / Node 22 / 单线程 WASM**。包含编码和所有推理调用，不含首次加载、线程间通信；这不是手机延迟。ONNX 大小只计模型权重。
 
@@ -222,7 +225,7 @@ GameCore 负责规则，策略负责选动作。普通策略只能看到自己�
 
 </details>
 
-接下来值得试的是：学习多个好选择，而不只模仿老师的首选；或者直接优化输赢奖励。Gym 支持小局和从 2 到 A 的整场，当前训练配方使用小局。
+如果想[训练自己的 AI](https://github.com/lucienzhu/3card-royale/tree/main/training)，可以从单局开始，再试试从 2 打到 A 的整场比赛。Gym 支持这两种任务，文中的实验用的是单局。
 
 ## 5. 给新对手留一张椅子
 {: #arena}
@@ -261,7 +264,7 @@ GameCore 负责规则，策略负责选动作。普通策略只能看到自己�
 ### 挑一个 AI，打一局
 {: #ladder}
 
-天梯也是一份对手名单。点「挑战」，就能在浏览器里与对应策略对战。试玩不会改变评分。
+自由对局的默认对手是标准 AI。想换个对手，可以打开「设置 → 对手」。也可以在下方天梯点「挑战」，直接和对应的策略打一局。试玩不会改变评分。
 
 {% include royale-ladder.html %}
 
@@ -272,15 +275,17 @@ GameCore 负责规则，策略负责选动作。普通策略只能看到自己�
 
 {% include royale-print.html %}
 
-第一次玩，可以在[首页试牌](https://lucienzhu.github.io/3card-royale/?lang=zh-CN#lesson)，练习进攻、防守和使用伤牌。想和朋友比比不同的出法，也可以各自打开[每日一局](https://lucienzhu.github.io/3card-royale/play.html?daily=1&lang=zh-CN)，从同一副起手牌出发。
+第一次玩，可以在[首页试牌](https://lucienzhu.github.io/3card-royale/?lang=zh-CN#lesson)，练习进攻、防守和使用伤牌。想和朋友比比出法，就各自打开[每日同局](https://lucienzhu.github.io/3card-royale/play.html?daily=1&lang=zh-CN)。同一副起手牌，你们从哪一手开始打得不一样？
 
-还记得开头那两张 8 吗？在逐手复盘里，换掉红桃 2，就能看到另一个结果。再看最后一手，凑齐四张 5 的那张方块 5，恰好是一张伤牌。
+还记得开头那两张 8 吗？在逐手复盘里，把防守用的红桃 2 换成红桃 7，就能试出另一种结果。再跳到决胜手，看看那张方块 5 是从哪里来的。
 
 点「分享战报」，结算时的那句话也跟着换了个角度。**「我，开花了。」**
 
 {% include royale-native.html kind="sharing" src="sharing.svg" caption="图 18–20 · 试算第一手、回看决胜手，以及游戏生成的分享战报。点图可放大。" %}
 
-找个伙伴打几局。我想听听哪一手让你想再来一次，也想知道哪些选择始终不值得做。它们都会成为下一次迭代的依据。
+[v1.3.0](https://github.com/lucienzhu/3card-royale/releases/tag/v1.3.0) 发布了。当初那个叫「金花大乱斗」的游戏，到这里就做完了。
+
+我想用那张方块 5 给这个故事收尾。它落在面前时，记的是一伤。再打出去，凑齐了四张 5，赢了整场。
 
 **一副牌，两个人，三张牌，打出花。**
 
